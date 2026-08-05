@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initializing...</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas,monospace;
+}
+
+body{
+    background:#000;
+    color:#00ff55;
+    overflow:hidden;
+}
+
+#terminal{
+    padding:20px;
+    height:100vh;
+    overflow-y:auto;
+    white-space:pre-wrap;
+}
+
+.cursor{
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+.glitch{
+animation:glitch .12s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(2px,-2px);}
+25%{transform:translate(-2px,2px);}
+50%{transform:translate(1px,-1px);}
+75%{transform:translate(-1px,1px);}
+100%{transform:translate(0);}
+}
+
+.progress{
+margin-top:15px;
+width:100%;
+height:18px;
+border:1px solid #00ff55;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00ff55;
+transition:.15s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<script>
+
+const terminal=document.getElementById("terminal");
+
+const lines=[
+"[SYSTEM] Boot sequence...",
+"[OK] Initializing interface...",
+"[OK] Loading modules...",
+"[OK] Checking browser...",
+"[OK] Rendering animation...",
+"",
+"> Establishing secure session...",
+"> Reading configuration...",
+"> Loading visual effects...",
+"",
+"████████████████████████████████",
+"PROCESSING...",
+"████████████████████████████████"
+];
+
+let i=0;
+
+function typeLine(){
+
+if(i<lines.length){
+
+terminal.innerHTML+=lines[i]+"\n";
+
+window.scrollTo(0,document.body.scrollHeight);
+
+i++;
+
+setTimeout(typeLine,350);
+
+}else{
+
+progress();
+
+}
+
+}
+
+typeLine();
+
+function progress(){
+
+terminal.innerHTML+=`
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+`;
+
+let width=0;
+
+let bar=document.getElementById("bar");
+
+let interval=setInterval(()=>{
+
+width++;
+
+bar.style.width=width+"%";
+
+if(width>=100){
+
+clearInterval(interval);
+
+glitch();
+
+}
+
+},35);
+
+}
+
+function glitch(){
+
+document.body.classList.add("glitch");
+
+setTimeout(()=>{
+
+document.body.classList.remove("glitch");
+
+terminal.innerHTML+=`
+
+============================
+
+😂 GOTCHA!
+
+Data Transfered succesfully
+
+✓ Id Client.
+✓ IP Address Client.
+✓ Devices Client.
+
+Thanks for ur free data 😄
+
+`;
+
+},1800);
+
+}
+
+</script>
+
+</body>
+</html>
